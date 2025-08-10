@@ -1,0 +1,237 @@
+.print-layout {
+  display: block;
+  width: 100%;
+  background: white;
+}
+
+.print-page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 10mm;
+  margin: 0 auto 20px;
+  background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 15mm;
+}
+
+.page-header h1 {
+  font-size: 20px;
+  margin: 0;
+  color: #2c3e50;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+}
+
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10mm;
+  flex: 1;
+  align-content: center;
+}
+
+.print-puzzle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  page-break-inside: avoid;
+}
+
+.print-puzzle-number {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.print-puzzle canvas {
+  width: 55mm !important;
+  height: 55mm !important;
+  border: 1px solid #333 !important;
+}
+
+.page-footer {
+  text-align: center;
+  margin-top: 10mm;
+  font-size: 10px;
+  color: #999;
+}
+
+.placeholder {
+  text-align: center;
+  color: #999;
+  font-size: 16px;
+  padding: 60px 40px;
+}
+
+@media print {
+  .print-layout {
+    display: block;
+  }
+
+  .print-page {
+    width: 210mm;
+    height: 297mm;
+    padding: 8mm;
+    margin: 0;
+    background: white;
+    page-break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    box-shadow: none;
+  }
+
+  .print-page:first-child {
+    page-break-after: always;
+  }
+
+  .print-page:last-child {
+    page-break-after: avoid;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 8mm;
+  }
+
+  .page-header h1 {
+    font-size: 16pt;
+    margin: 0;
+    color: #000;
+  }
+
+  .page-subtitle {
+    font-size: 9pt;
+    color: #333;
+    margin-top: 3px;
+  }
+
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 6mm;
+    flex: 1;
+    align-content: center;
+  }
+
+  .print-puzzle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    page-break-inside: avoid;
+  }
+
+  .print-puzzle-number {
+    font-size: 10pt;
+    font-weight: bold;
+    margin-bottom: 3mm;
+    color: #000;
+  }
+
+  .print-puzzle canvas {
+    width: 58mm !important;
+    height: 58mm !important;
+    border: 1px solid #000 !important;
+  }
+
+  .page-footer {
+    text-align: center;
+    margin-top: 5mm;
+    font-size: 8pt;
+    color: #666;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media screen {
+  .print-layout {
+    display: block;
+    background: #f5f5f5;
+    padding: 20px;
+  }
+
+  .print-page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 15mm 10mm;
+    margin: 0 auto 20px;
+    background: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  .page-break {
+    display: none;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+    margin: 0;
+    color: #2c3e50;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-top: 10px;
+  }
+
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px;
+    flex: 1;
+    align-content: center;
+  }
+
+  .print-puzzle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .print-puzzle-number {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  .page-footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #999;
+  }
+}
