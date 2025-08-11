@@ -35,11 +35,19 @@
 
 .print-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
   gap: 10mm;
   flex: 1;
   align-content: center;
+}
+
+.grid-3x2 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.grid-2x2 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
 }
 
 .print-puzzle {
@@ -56,9 +64,15 @@
   color: #333;
 }
 
-.print-puzzle canvas {
+.grid-3x2 .print-puzzle canvas {
   width: 55mm !important;
   height: 55mm !important;
+  border: 1px solid #333 !important;
+}
+
+.grid-2x2 .print-puzzle canvas {
+  width: 75mm !important;
+  height: 75mm !important;
   border: 1px solid #333 !important;
 }
 
@@ -121,11 +135,19 @@
 
   .print-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
     gap: 6mm;
     flex: 1;
     align-content: center;
+  }
+
+  .grid-3x2 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .grid-2x2 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
   }
 
   .print-puzzle {
@@ -142,9 +164,15 @@
     color: #000;
   }
 
-  .print-puzzle canvas {
+  .grid-3x2 .print-puzzle canvas {
     width: 58mm !important;
     height: 58mm !important;
+    border: 1px solid #000 !important;
+  }
+
+  .grid-2x2 .print-puzzle canvas {
+    width: 80mm !important;
+    height: 80mm !important;
     border: 1px solid #000 !important;
   }
 
@@ -208,11 +236,19 @@
 
   .print-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
     gap: 30px;
     flex: 1;
     align-content: center;
+  }
+
+  .grid-3x2 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  .grid-2x2 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
   }
 
   .print-puzzle {
