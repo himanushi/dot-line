@@ -13,7 +13,9 @@ function App() {
 
   const handleGenerate = () => {
     const newPuzzles: Puzzle[] = [];
-    for (let i = 0; i < 18; i++) {
+    // 6ペア以上の場合は1ページ4問×2ページ=8問、未満の場合は1ページ6問×2ページ=12問
+    const totalProblems = pairCount >= 6 ? 8 : 12;
+    for (let i = 0; i < totalProblems; i++) {
       newPuzzles.push(generatePuzzle({ difficulty, shape, pairCount }));
     }
     setPuzzles(newPuzzles);
